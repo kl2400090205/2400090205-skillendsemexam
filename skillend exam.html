@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Student Marks Table</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f0f0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        form {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        form input {
+            padding: 8px;
+            width: 14%;
+            margin-bottom: 8px;
+        }
+
+        form button {
+            padding: 8px 12px;
+            width: 14%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table, th, td {
+            border: 1px solid #ccc;
+        }
+
+        th, td {
+            padding: 8px;
+            text-align: center;
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Student Marks Table</h1>
+
+        <form id="studentForm">
+            <input type="text" id="name" placeholder="Name" required>
+            <input type="number" id="s1" placeholder="S1" required>
+            <input type="number" id="s2" placeholder="S2" required>
+            <input type="number" id="s3" placeholder="S3" required>
+            <input type="number" id="s4" placeholder="S4" required>
+            <input type="number" id="s5" placeholder="S5" required>
+            <button type="submit">Add Student</button>
+        </form>
+
+        <table id="studentTable">
+            <thead>
+                <tr>
+                    <th>Roll No</th>
+                    <th>Name</th>
+                    <th>S1</th>
+                    <th>S2</th>
+                    <th>S3</th>
+                    <th>S4</th>
+                    <th>S5</th>
+                    <th>Total</th>
+                    <th>Percentage</th>
+                    <th>Grade</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        let rollNo = 1;
+
+        const form = document.getElementById("studentForm");
+        const tableBody = document.querySelector("#studentTable tbody");
+
+        form.addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById("name").value;
+            const s1 = parseInt(document.getElementById("s1").value);
+            const s2 = parseInt(document.getElementById("s2").value);
+            const s3 = parseInt(document.getElementById("s3").value);
+            const s4 = parseInt(document.getElementById("s4").value);
+            const s5 = parseInt(document.getElementById("s5").value);
+
+            const total = s1 + s2 + s3 + s4 + s5;
+            const percentage = ((total / 500) * 100).toFixed(2);
+
+            let grade = "";
+            if (percentage >= 90) grade = "A+";
+            else if (percentage >= 80) grade = "A";
+            else if (percentage >= 70) grade = "B";
+            else if (percentage >= 60) grade = "C";
+            else grade = "F";
+
+            const row = document.createElement("tr");
+            row.innerHTML = `
+                <td>${rollNo}</td>
+                <td>${name}</td>
+                <td>${s1}</td>
+                <td>${s2}</td>
+                <td>${s3}</td>
+                <td>${s4}</td>
+                <td>${s5}</td>
+                <td>${total}</td>
+                <td>${percentage}%</td>
+                <td>${grade}</td>
+            `;
+
+            tableBody.appendChild(row);
+
+            rollNo++;
+            form.reset();
+        });
+    </script>
+</body>
+</html>
